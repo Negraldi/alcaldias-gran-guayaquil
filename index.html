@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es-EC">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Resultados preliminares de alcaldías por cantón, parroquia y zona electoral en el Gran Guayaquil.">
+  <title>Alcaldías del Gran Guayaquil</title>
+  <link rel="stylesheet" href="leaflet.css">
+  <link rel="stylesheet" href="estilo.css?v=vista-metropolitana">
+  <script defer src="resultados.js"></script>
+  <script defer src="leaflet.js"></script>
+  <script defer src="mapa-datos.js"></script>
+  <script defer src="mapa-resultados.js"></script>
+  <script defer src="mapa.js?v=parroquias-centro"></script>
+  <script defer src="pagina.js?v=vista-metropolitana"></script>
+</head>
+<body>
+  <a class="skip" href="#mapa">Ir al mapa</a>
+  <header class="hero wrap">
+    <h1>Alcaldías del Gran Guayaquil</h1>
+    <p class="intro">Resultados preliminares del CNE</p>
+  </header>
+  <main class="wrap">
+    <noscript><p>Activa JavaScript para explorar los resultados.</p></noscript>
+    <p id="status" role="status">Cargando el mapa…</p>
+    <div id="mapa" tabindex="-1"></div>
+    <details id="resultados" class="result-drawer" hidden>
+      <summary>Resultados por cantón, parroquia y zona</summary>
+      <nav aria-label="Cantones" id="cantones" class="towns"></nav>
+      <div id="content"></div>
+    </details>
+  </main>
+  <footer class="wrap">
+    <a href="https://resultados2027.cne.gob.ec/">Fuente oficial del CNE</a>
+    <p>Los porcentajes se calculan sobre los votos válidos de cada unidad electoral. Cada cantón tiene su propia elección.</p>
+  </footer>
+</body>
+</html>
