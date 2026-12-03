@@ -101,7 +101,7 @@ function municipalMapPanel(showCantonResults) {
     }
     const base = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',
       { maxZoom: 20, maxNativeZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' });
-    const votes = L.imageOverlay('grilla_100m.png', data.bounds,
+    const votes = L.imageOverlay(mapAsset('grilla_100m.png'), data.bounds,
       { pane: 'voteRaster', className: 'vote-grid', interactive: false,
         opacity: layerVisibility.get('basemap') ? .78 : 1 });
     const boundaries = (lines, color, weight, dashArray) => L.polyline(lines,

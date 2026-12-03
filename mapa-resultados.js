@@ -2,13 +2,18 @@
 
 let pixelAssets;
 
+function mapAsset(filename) {
+  const version = window.municipalMap?.assetVersion;
+  return version ? `${filename}?corte=${encodeURIComponent(version)}` : filename;
+}
+
 function loadPixelAssets() {
   if (!pixelAssets) {
     const image = new Image();
-    image.src = 'indice_pixeles.png';
+    image.src = mapAsset('indice_pixeles.png');
     pixelAssets = Promise.all([
       image.decode(),
-      fetch('votos_pixeles.bin').then(response => {
+      fetch(mapAsset('votos_pixeles.bin')).then(response => {
         if (!response.ok) throw new Error('Pixel scores unavailable');
         return response.arrayBuffer();
       }),
